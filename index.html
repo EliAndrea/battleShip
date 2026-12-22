@@ -1,60 +1,49 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-        <link rel="stylesheet" href="battle.css" type="text/css" />
-        <title>BattleShip Game</title>
-    </head>
-    <body>
-        <h1>BattleShip</h1>
-        <h3>Selecciona la posición de tus naves</h3>
-        <div class="container">
-            <div class="row">
-                <div class="col">
-                    <div id="board">
-                    </div>
-                </div>
-                <div class="col">
-                    <div id="boardAttack">
-                    </div>
-                </div>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="battle.css" type="text/css" />
+    <title>BattleShip Game</title>
+</head>
+<body>
+    <main class="game-container">
+        <header>
+            <p class="eyebrow">ESTRATEGIA · TÁCTICA · PACIENCIA</p>
+            <h1>BattleShip</h1>
+            <p class="subtitle">Prepara tu flota y encuentra los barcos enemigos.</p>
+        </header>
+        <section class="boards" aria-label="Tableros de juego">
+            <div class="board-panel">
+                <h2>Tu flota</h2>
+                <div id="board" class="board"></div>
             </div>
-            <h4>Tus naves:</h4>
-            <div id="ships" class="row">
-                <div class="col"> 
-                    <div>
-                        <span>Portaviones</span></br>
-                        <span>Tamaño: 5</span>
-                    </div>
-                    <div class="position"></div>
-                </div>
-                <div class="col"> 
-                    <div>
-                        <span>Acorazado</span></br>
-                        <span>Tamaño: 4</span>
-                    </div>
-                    <div class="position"></div>
-                </div>
-                <div class="col"> 
-                    <div>
-                        <span>Submarino</span></br>
-                        <span>Tamaño: 3</span>
-                    </div>
-                    <div class="position"></div>
-                </div>
-                <div class="col"> 
-                    <div>
-                        <span>Destructor</span></br>
-                        <span>Tamaño: 2</span>
-                    </div>
-                    <div class="position"></div>
-                </div>           
+            <div class="board-panel">
+                <h2>Radar enemigo</h2>
+                <div id="boardAttack" class="board"></div>
             </div>
-            <div class="row">
-                <button id="button" onclick="startGame()">Empezar juego</button>
+        </section>
+        <section class="fleet-panel">
+            <div class="section-heading">
+                <div><p class="eyebrow">PREPARACIÓN</p><h2>Tus barcos</h2></div>
+                <p class="hint">Selecciona un barco y pulsa una casilla, o arrástralo al tablero.</p>
             </div>
-        </div>
-        <script type="text/javascript" src="battle.js"></script>
-    </body>
+            <div id="ships" class="fleet-list">
+                <div class="fleet-item"><div><strong>Portaviones</strong><span>5 casillas</span></div><div class="position"></div></div>
+                <div class="fleet-item"><div><strong>Acorazado</strong><span>4 casillas</span></div><div class="position"></div></div>
+                <div class="fleet-item"><div><strong>Submarino</strong><span>3 casillas</span></div><div class="position"></div></div>
+                <div class="fleet-item"><div><strong>Destructor</strong><span>2 casillas · x2</span></div><div class="position"></div></div>
+            </div>
+            <div class="controls">
+                <button id="rotateButton" class="secondary-button" type="button">↻ Girar barco</button>
+                <button id="autoButton" class="secondary-button" type="button">Colocar automáticamente</button>
+                <button id="button" class="primary-button" onclick="startGame()" disabled>Empezar partida</button>
+                <button id="resetButton" class="reset-button" type="button">Reiniciar</button>
+            </div>
+            <p id="gameMessage" role="status" aria-live="polite"></p>
+        </section>
+        <footer>BattleShip · Hundir la flota</footer>
+    </main>
+    <script src="battle.js"></script>
+</body>
 </html>

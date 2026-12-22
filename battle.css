@@ -1,41 +1,122 @@
+:root{
+    --navy:#10263d;
+    --blue:#1c5d83;
+    --light-blue:#e9f2f7;
+    --line:#b8cbd8;
+    --accent:#25a5a0;
+    --text:#20384b;
+}
+*{box-sizing:border-box}
 body{
-    background-color: #CEDEEA;
-    text-align: center;
+    margin:0;
+    min-height:100vh;
+    padding:34px 18px;
+    color:var(--text);
+    background:radial-gradient(circle at 15% 10%,#dcebf2 0,#c7dce8 42%,#b5cedd 100%);
+    font-family:Arial,Helvetica,sans-serif;
 }
-#board{
-    width: 300px;
-    height: 300px;
+.game-container{width:min(1120px,100%);margin:0 auto}
+header{text-align:center;margin-bottom:28px}
+.eyebrow{margin:0 0 7px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px}
+h1{margin:0;color:var(--navy);font-size:clamp(34px,5vw,52px);letter-spacing:1px}
+.subtitle{margin:8px 0 0;color:#526d80}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.board-panel,.fleet-panel{padding:22px;border:1px solid rgba(255,255,255,.8);border-radius:18px;background:rgba(248,252,254,.78);box-shadow:0 12px 30px rgba(30,65,88,.10)}
+.board-panel h2{text-align:center;margin:0 0 16px;color:var(--navy);font-size:18px}
+.board{display:grid;grid-template-columns:26px repeat(10,minmax(0,1fr));grid-template-rows:26px repeat(10,minmax(0,1fr));width:min(100%,440px);aspect-ratio:1;margin:0 auto;gap:0;touch-action:pan-y}
+.corner-label{grid-column:1;grid-row:1}
+.axis-label{display:flex;align-items:center;justify-content:center;color:#567084;font-size:11px;font-weight:700}
+.row-label{grid-column:1}
+.grid{min-width:0;min-height:0;border:1px solid #9db8c9;background:linear-gradient(145deg,#d9eaf3,#c6deeb);cursor:crosshair;transition:background .12s,transform .12s;}
+.grid:hover{filter:brightness(.96)}
+.selected{background:#236b9a}
+.hit{background:#dc5555!important;position:relative}
+.miss{background:#8da2b0!important}
+.preview-valid{background:#65bd87!important}
+.preview-invalid{background:#e46a6a!important}
+.ship-placed{animation:place-pop .22s ease-out}
+.hit-animation{animation:hit-flash .35s ease-out}
+.miss-animation{animation:miss-flash .25s ease-out}
+@keyframes place-pop{from{transform:scale(.72)}to{transform:scale(1)}}
+@keyframes hit-flash{0%{box-shadow:inset 0 0 0 0 #fff;transform:scale(.82)}60%{box-shadow:inset 0 0 0 4px #fff}100%{transform:scale(1)}}
+@keyframes miss-flash{0%{transform:scale(.75)}100%{transform:scale(1)}}
+.fleet-panel{margin-top:22px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.section-heading h2{margin:0;color:var(--navy)}
+.hint{margin:0;color:#62798a;font-size:13px}
+.fleet-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fleet-item{padding:13px;border:1px solid var(--line);border-radius:12px;background:#f5f9fb;text-align:left}
+.fleet-item strong,.fleet-item span{display:block}
+.fleet-item strong{font-size:14px;color:var(--navy)}
+.fleet-item span{margin-top:4px;color:#6b8190;font-size:12px}
+.shipOption{width:100%;margin-top:12px;padding:8px 6px;border:1px solid #9bb5c5;border-radius:8px;background:#e4eff5;color:#21445d;font-size:12px;font-weight:700;cursor:grab}
+.shipOption:hover:not(:disabled){background:#d2e7f1}
+.shipOption:disabled{opacity:.45;cursor:not-allowed}
+.shipOption.dragging{opacity:.65}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.controls button{min-height:42px;padding:10px 16px;border:0;border-radius:9px;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}
+.controls button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}
+.controls button:disabled{opacity:.45;cursor:not-allowed}
+.primary-button{background:var(--blue);color:white}
+.secondary-button{background:#dceaf1;color:#244b64;border:1px solid #b5cbd8!important}
+.reset-button{background:#f0e5e3;color:#8b4540}
+#gameMessage{min-height:22px;margin:17px 0 0;text-align:center;color:#31546c;font-weight:600}
+footer{text-align:center;margin-top:22px;color:#648093;font-size:12px}
+@media(max-width:760px){body{padding:22px 10px}.boards{grid-template-columns:1fr;gap:14px}.board-panel,.fleet-panel{padding:16px}.board{width:min(100%,390px)}.fleet-list{grid-template-columns:repeat(2,minmax(0,1fr))}.section-heading{display:block}.hint{margin-top:8px}}
+@media(max-width:380px){.fleet-list{grid-template-columns:1fr}.controls{flex-direction:column}.controls button{width:100%}.board{grid-template-columns:21px repeat(10,minmax(0,1fr));grid-template-rows:21px repeat(10,minmax(0,1fr))}.axis-label{font-size:9px}}
+.shipOption.active{background:#c5e5e4;border-color:#259b96;box-shadow:0 0 0 2px rgba(37,155,150,.16)}
+
+/* Barcos vectoriales horizontales en la zona de flota */
+.shipOption{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:9px 7px;cursor:grab;}
+.shipOption:active{cursor:grabbing}
+.ship-option-name{font-size:13px;font-weight:800;color:var(--navy)}
+.ship-option-count{font-size:11px;color:#60798b;font-weight:600}
+.ship-illustration{display:block;width:100%;max-width:170px;height:42px;overflow:visible}
+.shipOption.dragging{opacity:.5;outline:2px dashed var(--accent);outline-offset:2px}
+.board .selected{background:linear-gradient(145deg,#2c82ad,#174e78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.board .selected::after{content:"";display:block;width:5px;height:5px;margin:auto;border-radius:50%;background:#c9e8f3;opacity:.8}
+
+
+/* Vista superior de los barcos: silueta continua y una sección por casilla. */
+.ship-illustration{
+    width:100%;
+    max-width:190px;
+    height:54px;
+    object-fit:contain;
+    filter:drop-shadow(0 2px 2px rgba(16,38,61,.18));
 }
-.myRow{
-    width: 300px;
-    height: 30px;
+.shipOption{
+    min-height:124px;
+    background:linear-gradient(180deg,#edf6fa,#dceaf1);
 }
-.grid{
-    width: 30px;
-    height: 30px;
-    border: black 0.5px solid;
-    display: inline-block
+.shipOption:disabled .ship-illustration{opacity:.48}
+
+/* La vista previa del arrastre conserva la silueta al girar el barco. */
+.grid.preview-horizontal,
+.grid.preview-vertical{
+    position:relative;
+    z-index:1;
+    border-color:#174e70;
 }
-.position{
-    display: inline-block;
+.grid.preview-horizontal.preview-valid,
+.grid.preview-vertical.preview-valid{
+    background:linear-gradient(145deg,#65bd87,#329b69)!important;
 }
-.horizontal{
-    width: 35px;
-    height: 15px;
-    border: black 0.5px solid;
+.grid.preview-horizontal.preview-invalid,
+.grid.preview-vertical.preview-invalid{
+    background:linear-gradient(145deg,#ed8585,#c94c4c)!important;
 }
-.vertical{
-    width: 15px;
-    height: 35px;
-    border: black 0.5px solid;
-    margin-top: 5px;
-}
-.selected{
-    background-color: blue;
-}
-.hit{
-    background-color: red;
-}
-.miss{
-    background-color: gray;
+.grid.preview-horizontal.preview-bow{border-radius:55% 0 0 55%}
+.grid.preview-horizontal.preview-stern{border-radius:0 55% 55% 0}
+.grid.preview-vertical.preview-bow{border-radius:55% 55% 0 0}
+.grid.preview-vertical.preview-stern{border-radius:0 0 55% 55%}
+.grid.preview-middle{border-radius:1px}
+.grid.preview-horizontal.preview-bow::after,
+.grid.preview-vertical.preview-bow::after{
+    content:"";
+    position:absolute;
+    inset:22%;
+    border:1px solid rgba(255,255,255,.55);
+    border-radius:50%;
+    pointer-events:none;
 }
